@@ -1,7 +1,10 @@
-"""NoobKeys HTTP 客户端（OpenAI 兼容协议，纯文本对话）。"""
-
 from __future__ import annotations
 
+from pathlib import Path
+
+from src.foundation.config.reader import load_plugin_api_keys
+
+_PLUGIN_DIR = Path(__file__).resolve().parents[2]
 import asyncio
 from typing import Any, AsyncGenerator, Dict, List, Optional, Union
 
@@ -44,7 +47,7 @@ class NoobKeysClient:
         self._session = session
         from ..accounts import API_KEYS
 
-        self._keys = [_KeyState(k) for k in API_KEYS if k and k.strip()]
+        self._keys = [_KeyState(k) for k in load_plugin_api_keys(_PLUGIN_DIR, API_KEYS)]
         logger.debug(
             "noobkeys 客户端初始化完成, %d 个 APIKey",
             len(self._keys),
