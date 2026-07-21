@@ -1,17 +1,14 @@
 from __future__ import annotations
 
-from pathlib import Path
-
-from src.foundation.config.reader import load_plugin_api_keys
-
-_PLUGIN_DIR = Path(__file__).resolve().parents[2]
 import asyncio
+from pathlib import Path
 from typing import Any, AsyncGenerator, Dict, List, Optional, Union
 
 import aiohttp
 
 from src.core.dispatch.cand import Candidate, make_id
 from src.core.utils.errors import PlatformError
+from src.foundation.config.reader import load_plugin_api_keys
 from src.foundation.logger import get_logger
 from .protocol.constants import (
     BASE_URL,
@@ -24,6 +21,8 @@ from .helpers import _extract_error_message, _iter_non_stream_items
 from .keystate import _KeyState
 from .protocol.payloads import build_payload
 from .protocol.sse import parse_sse_line
+
+_PLUGIN_DIR = Path(__file__).resolve().parents[2]
 
 logger = get_logger(__name__)
 MAX_RETRIES: int = 3
